@@ -76,3 +76,5 @@
 
 ## Note on authorship
 Because of time pressure (university applications), the implementation of `load_suite` and `load_configs` was provided in full and I did not write them myself. Follow-up: walk through each function line by line, then re-implement both from scratch from the tests alone, to make sure I can explain every line in an interview.
+
+Moved evaluate_output from dicts to typed TestCaseSpec objects, removed the model_dump() bridge in main.py, deleted the hardcoded test_cases.py, and used model_construct in the unknown-type test to build an intentionally invalid case. 24/24 pass.

@@ -15,6 +15,7 @@ import ast
 import json
 import re
 from typing import Any, Dict, List
+from app.models import TestCaseSpec
 
 
 def run_schema_check(output: str, config: Dict[str, Any]) -> Dict[str, Any]:
@@ -114,24 +115,24 @@ CHECK_DISPATCH = {
 }
 
 
-def evaluate_output(output: str, test_cases: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def evaluate_output(output: str, test_cases: List[TestCaseSpec]) -> List[Dict[str, Any]]:
     """Run all test cases against a single model output."""
     results = []
     for test in test_cases:
-        check_fn = CHECK_DISPATCH.get(test["type"])
+        check_fn = CHECK_DISPATCH.get(test.type)
         if check_fn is None:
             results.append({
-                "id": test["id"],
-                "description": test["description"],
+                "id": test.id,
+                "description": test.description,
                 "passed": False,
-                "reason": f"Unknown check type: {test['type']}"
+                "reason": f"Unknown check type: {test.type}",
             })
             continue
 
-        result = check_fn(output, test["config"])
+        result = check_fn(output, test.config)
         results.append({
-            "id": test["id"],
-            "description": test["description"],
+            "id": test.id,
+            "description": test.description,
             "passed": result["passed"],
             "reason": result["reason"],
         })

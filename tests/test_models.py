@@ -2,12 +2,14 @@ import pytest
 from pydantic import ValidationError
 
 from app.models import RunConfig, TestCaseSpec
-from app.test_cases import TEST_CASES
+from app.suite_loader import load_suite
+
+TEST_CASES = load_suite("data/suites/json_output.yaml")
 
 
 def test_all_builtin_cases_are_valid():
     assert len(TEST_CASES) >= 7
-    ids = [t["id"] for t in TEST_CASES]
+    ids = [t.id for t in TEST_CASES]
     assert len(ids) == len(set(ids)), "test case ids must be unique"
 
 

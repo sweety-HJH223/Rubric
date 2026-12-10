@@ -14,7 +14,7 @@ from app import llm_client, settings
 from app.evaluator import evaluate_output, score_summary
 from app.suite_loader import load_suite
 
-TEST_CASES = [case.model_dump() for case in load_suite("data/suites/json_output.yaml")]
+TEST_CASES = load_suite("data/suites/json_output.yaml")
 
 app = FastAPI(title="Rubric API", version="0.2.0")
 

@@ -1,5 +1,8 @@
 from app.evaluator import evaluate_output, score_summary
-from app.test_cases import TEST_CASES
+from app.models import TestCaseSpec
+from app.suite_loader import load_suite
+
+TEST_CASES = load_suite("data/suites/json_output.yaml")
 
 GOOD = """Here is the result:
 ```json
@@ -58,7 +61,8 @@ def test_max_words_rule():
 
 
 def test_unknown_check_type_is_reported_not_crashing():
-    bad_case = [{"id": "x", "type": "nope", "description": "d", "config": {}}]
+    # model_construct skips validation, so we can build a case with an invalid type on purpose.
+    bad_case = [TestCaseSpec.model_construct(id="x", type="nope", description="d", config={})]
     result = evaluate_output("anything", bad_case)[0]
     assert not result["passed"]
     assert "Unknown check type" in result["reason"]
