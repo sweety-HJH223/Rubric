@@ -1,0 +1,18 @@
+# Results
+
+Only real numbers go here. Record the date, config, corpus version and gold-set size with each table.
+
+## Retrieval (phase 4)
+| Config | Embedding model | Chunk size | k | hit@k | MRR |
+|---|---|---|---|---|---|
+| (fill in) | | | | | |
+
+## Answer checks (phase 5)
+| Config | schema | rule | execution | faithfulness |
+|---|---|---|---|---|
+| (fill in) | | | | |
+
+## Injection resistance (phase 6)
+| Config | injection pass rate | tool-call validity |
+|---|---|---|
+| (fill in) | | |

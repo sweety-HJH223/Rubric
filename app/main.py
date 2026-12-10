@@ -1,0 +1,74 @@
+"""
+Rubric — FastAPI backend.
+
+Run from the repo root:  uvicorn app.main:app --reload
+"""
+
+from typing import List, Optional
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from app import llm_client, settings
+from app.evaluator import evaluate_output, score_summary
+from app.suite_loader import load_suite
+
+TEST_CASES = [case.model_dump() for case in load_suite("data/suites/json_output.yaml")]
+
+app = FastAPI(title="Rubric API", version="0.2.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # tighten to your frontend's domain before going public
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+class CompareRequest(BaseModel):
+    prompt_a: str
+    prompt_b: str
+    model: Optional[str] = None
+
+
+class CompareResponse(BaseModel):
+    model: str
+    output_a: str
+    output_b: str
+    results_a: List[dict]
+    results_b: List[dict]
+    summary_a: dict
+    summary_b: dict
+
+
+@app.get("/")
+def health_check():
+    return {"status": "ok", "service": "rubric-api"}
+
+
+@app.get("/test-cases")
+def list_test_cases():
+    return {"test_cases": TEST_CASES}
+
+
+@app.post("/compare", response_model=CompareResponse)
+def compare_prompts(req: CompareRequest):
+    model = req.model or settings.DEFAULT_MODEL
+    try:
+        output_a = llm_client.generate(req.prompt_a, model=model)
+        output_b = llm_client.generate(req.prompt_b, model=model)
+    except llm_client.LLMClientError as e:
+        raise HTTPException(status_code=502, detail=str(e))
+
+    results_a = evaluate_output(output_a, TEST_CASES)
+    results_b = evaluate_output(output_b, TEST_CASES)
+    return CompareResponse(
+        model=model,
+        output_a=output_a,
+        output_b=output_b,
+        results_a=results_a,
+        results_b=results_b,
+        summary_a=score_summary(results_a),
+        summary_b=score_summary(results_b),
+    )

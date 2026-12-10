@@ -1,0 +1,11 @@
+# Runtime (what Render installs). Keep this light: Render's free tier has 512 MB RAM,
+# so no local embedding models (no torch / sentence-transformers). Use the HF API.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.9
+pyyaml>=6.0
+huggingface_hub>=0.26
+numpy>=1.26
+langchain-text-splitters>=0.3
+psycopg[binary]>=3.2
+pgvector>=0.3

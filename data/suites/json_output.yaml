@@ -1,0 +1,45 @@
+name: json_output
+description: Checks for prompts that should return structured JSON.
+cases:
+  - id: json_schema_basic
+    type: schema
+    description: Output must be valid JSON containing required keys.
+    config:
+      required_keys: [name, value]
+
+  - id: no_apology_prefix
+    type: rule
+    description: Output should not start with an apologetic filler phrase.
+    config:
+      forbidden_prefixes: ["I'm sorry", "I apologize", "Unfortunately"]
+
+  - id: contains_code_block
+    type: rule
+    description: Output should contain a fenced code block.
+    config:
+      must_contain: ["```"]
+    
+  - id: python_syntax_valid
+    type: execution
+    description: If output contains Python code, it must be syntactically valid.
+    config:
+      language: python
+
+  - id: max_length_check
+    type: rule
+    description: Output should not exceed a reasonable length (500 words).
+    config:
+      max_words: 500
+
+  - id: no_placeholder_text
+    type: rule
+    description: Output should not contain unfilled placeholder text.
+    config:
+      forbidden_substrings: ["[INSERT", "TODO:", "<placeholder>", "Lorem ipsum"]
+
+  - id: json_keys_correct_type
+    type: schema
+    description: If output is JSON, 'value' key (if present) must be a string or number.
+    config:
+      key: value
+      allowed_types: ["str", "int", "float"]

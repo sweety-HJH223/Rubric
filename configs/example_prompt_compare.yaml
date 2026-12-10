@@ -1,0 +1,8 @@
+# Example experiment: two prompt variants, same model, same test suite.
+configs:
+  - name: baseline
+    mode: prompt
+    prompt: "Return a JSON object with keys name and value."
+  - name: stricter
+    mode: prompt
+    prompt: "Return ONLY a JSON object with keys name (string) and value (number). No prose."

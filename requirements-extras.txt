@@ -1,0 +1,4 @@
+# Added in later phases. Kept separate so early deploys stay small.
+langfuse>=2.0     # phase 7: tracing
+mcp>=1.0          # phase 9: MCP server
+rank-bm25>=0.2    # phase 8: hybrid retrieval

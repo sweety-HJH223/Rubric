@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rubric — LLM Prompt Comparison</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #161925;
+    --border: #262b3d;
+    --text: #e8e9ed;
+    --muted: #9aa0b4;
+    --accent: #7c9eff;
+    --pass: #4ade80;
+    --fail: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px 20px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-bottom: 32px; }
+  .config-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .config-row input {
+    flex: 1;
+    min-width: 240px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    resize: vertical;
+    font-family: inherit;
+  }
+  label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  button {
+    background: var(--accent);
+    color: #0f1117;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .status { margin-top: 12px; color: var(--muted); font-size: 0.9rem; min-height: 20px; }
+  .results { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .results { grid-template-columns: 1fr; } }
+  .result-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .result-panel h3 { margin-top: 0; display: flex; justify-content: space-between; align-items: center; }
+  .score-badge {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--border);
+  }
+  .output-box {
+    background: #0a0c12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    max-height: 180px;
+    overflow-y: auto;
+    margin-bottom: 16px;
+  }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .check-row:first-of-type { border-top: none; }
+  .badge { font-weight: 700; min-width: 44px; }
+  .badge.pass { color: var(--pass); }
+  .badge.fail { color: var(--fail); }
+  .check-desc { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Rubric</h1>
+  <p class="subtitle">Deterministic side-by-side evaluation for LLM prompts.</p>
+
+  <div class="config-row">
+    <input id="apiUrl" type="text" placeholder="Backend API URL (e.g. https://your-app.onrender.com)" />
+    <input id="modelName" type="text" placeholder="Model (optional, defaults to server setting)" />
+  </div>
+
+  <div class="grid">
+    <div>
+      <label>Prompt A</label>
+      <textarea id="promptA" placeholder="Enter the first prompt to test..."></textarea>
+    </div>
+    <div>
+      <label>Prompt B</label>
+      <textarea id="promptB" placeholder="Enter the second prompt to test..."></textarea>
+    </div>
+  </div>
+
+  <button id="runBtn">Run Comparison</button>
+  <div class="status" id="status"></div>
+
+  <div class="results" id="results" style="display:none;">
+    <div class="result-panel">
+      <h3>Prompt A <span class="score-badge" id="scoreA"></span></h3>
+      <div class="output-box" id="outputA"></div>
+      <div id="checksA"></div>
+    </div>
+    <div class="result-panel">
+      <h3>Prompt B <span class="score-badge" id="scoreB"></span></h3>
+      <div class="output-box" id="outputB"></div>
+      <div id="checksB"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const runBtn = document.getElementById('runBtn');
+const statusEl = document.getElementById('status');
+const resultsEl = document.getElementById('results');
+
+function renderChecks(container, results) {
+  container.innerHTML = '';
+  results.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'check-row';
+    row.innerHTML = `
+      <span class="badge ${r.passed ? 'pass' : 'fail'}">${r.passed ? 'PASS' : 'FAIL'}</span>
+      <span class="check-desc"><strong>${r.id}</strong> — ${r.reason}</span>
+    `;
+    container.appendChild(row);
+  });
+}
+
+runBtn.addEventListener('click', async () => {
+  const apiUrl = document.getElementById('apiUrl').value.trim().replace(/\/$/, '');
+  const model = document.getElementById('modelName').value.trim();
+  const promptA = document.getElementById('promptA').value.trim();
+  const promptB = document.getElementById('promptB').value.trim();
+
+  if (!apiUrl) { statusEl.textContent = 'Please enter your backend API URL.'; return; }
+  if (!promptA || !promptB) { statusEl.textContent = 'Please fill in both prompts.'; return; }
+
+  runBtn.disabled = true;
+  statusEl.textContent = 'Running comparison... this can take a few seconds.';
+  resultsEl.style.display = 'none';
+
+  try {
+    const body = { prompt_a: promptA, prompt_b: promptB };
+    if (model) body.model = model;
+
+    const res = await fetch(`${apiUrl}/compare`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Request failed with status ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    document.getElementById('outputA').textContent = data.output_a;
+    document.getElementById('outputB').textContent = data.output_b;
+    document.getElementById('scoreA').textContent = `${data.summary_a.passed}/${data.summary_a.total} (${data.summary_a.score_pct}%)`;
+    document.getElementById('scoreB').textContent = `${data.summary_b.passed}/${data.summary_b.total} (${data.summary_b.score_pct}%)`;
+    renderChecks(document.getElementById('checksA'), data.results_a);
+    renderChecks(document.getElementById('checksB'), data.results_b);
+
+    resultsEl.style.display = 'grid';
+    statusEl.textContent = `Done. Model: ${data.model}`;
+  } catch (e) {
+    statusEl.textContent = `Error: ${e.message}`;
+  } finally {
+    runBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+# Rubric Dev Log
+
+## 2026-12-10 | Phase 2, Part 1: YAML suite loader
+
+**Goal:** Replace the hardcoded `TEST_CASES` list with test cases loaded from a YAML file, so suites can be added or edited without touching code.
+
+**Files touched**
+- `tests/test_suite_loader.py` (5 tests, written first)
+- `app/suite_loader.py` (implementation)
+- `app/main.py` (wired in)
+- `data/suites/json_output.yaml` (the suite itself)
+
+**What I did**
+1. Ran `pytest tests/test_suite_loader.py` to confirm the starting point: 5 failed, all with `NotImplementedError` from the stub.
+2. Implemented `load_suite(path)`:
+   - Reads the YAML with `yaml.safe_load`.
+   - Raises `ValueError` if the top-level `cases` key is missing.
+   - Validates every case through the Pydantic model, so a bad `type` raises `ValidationError`.
+   - Raises `ValueError` listing any duplicate case ids.
+   - Returns typed `TestCaseSpec` objects.
+3. Replaced `TEST_CASES` in `main.py` with a call to `load_suite`.
+
+**Problems and fixes**
+- **ImportError on first run.** The loader imported `TestCase`, but the model in `app/models.py` is named `TestCaseSpec`. Fixed the import and the `model_validate` call. Lesson: check the real class name in `models.py` before writing code against it.
+- **`TypeError: 'TestCaseSpec' object is not subscriptable`** in `test_api.py`. `evaluator.py` reads cases as dicts (`test["type"]`), but the loader now returns objects. Short-term fix: `TEST_CASES = [case.model_dump() for case in load_suite(...)]` in `main.py`. Long-term fix is step J, below.
+
+**Result:** 5/5 suite loader tests pass. Full suite: 19 passed, 5 failed (the 5 failures were the unimplemented config loader, as expected).
+
+**Open items**
+- Delete `app/test_cases.py` once nothing imports it.
+- Move the evaluator to typed objects and remove the `model_dump()` bridge (step J).
+
+---
+
+## 2026-12-10 | Phase 2, Part 2: Config loader
+
+**Goal:** Load run configurations (prompt variants, later RAG variants) from YAML, validated and in file order.
+
+**Files touched**
+- `tests/test_config_loader.py` (5 tests, already written)
+- `app/config_loader.py` (implementation)
+- `configs/example_prompt_compare.yaml`, `configs/example_rag_compare.yaml` (inputs for the tests)
+
+**What I did**
+- Implemented `load_configs(path)` with the same shape as `load_suite`:
+  - Requires a top-level `configs` key, else `ValueError`.
+  - Validates each entry as a `RunConfig`.
+  - Rejects duplicate config names with a `ValueError` that names them.
+  - Preserves file order.
+- The rule "`chunk_overlap` must be smaller than `chunk_size`" is not in the loader. It lives in the `RunConfig` validator in `models.py`, so `ValidationError` surfaces automatically, and that is what `test_invalid_config_raises_validation_error` checks.
+
+**Result:** 24/24 tests pass.
+
+**Observations**
+- `load_suite` and `load_configs` are nearly identical: read YAML, check the key, validate with Pydantic, check duplicates. This is a candidate for one shared helper (step I).
+- Putting validation rules in the Pydantic models, not the loaders, keeps the loaders small and makes the rules reusable by the API.
+
+---
+
+## Status at end of day
+
+| Item | State |
+|---|---|
+| Suite loader | Done, tested |
+| Config loader | Done, tested |
+| `main.py` | Loads suite from YAML (dict bridge in place) |
+| `app/test_cases.py` | To delete after confirming no imports |
+| Evaluator | Still dict-based |
+| Live Hugging Face call | Not yet tested with a fresh token |
+| Ruff, Docker, CI | Not started |
+
+## Next
+1. Step I (optional): merge the two loaders into a shared helper.
+2. Step J: `tests/test_evaluator.py`, then `app/evaluator.py`, moved to `TestCaseSpec`; remove the bridge.
+3. Step L: ruff, Dockerfile, docker-compose, GitHub Actions CI.
+
+## Note on authorship
+Because of time pressure (university applications), the implementation of `load_suite` and `load_configs` was provided in full and I did not write them myself. Follow-up: walk through each function line by line, then re-implement both from scratch from the tests alone, to make sure I can explain every line in an interview.
