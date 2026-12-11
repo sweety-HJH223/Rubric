@@ -41,5 +41,6 @@ cases:
     type: schema
     description: If output is JSON, 'value' key (if present) must be a string or number.
     config:
+      only_if_json: true
       key: value
       allowed_types: ["str", "int", "float"]

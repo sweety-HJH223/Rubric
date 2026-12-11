@@ -4,6 +4,7 @@ Rubric — FastAPI backend.
 Run from the repo root:  uvicorn app.main:app --reload
 """
 
+from pathlib import Path
 from typing import List, Optional
 
 from fastapi import FastAPI, HTTPException
@@ -12,9 +13,11 @@ from pydantic import BaseModel
 
 from app import llm_client, settings
 from app.evaluator import evaluate_output, score_summary
+from app.models import CheckResult, ScoreSummary
 from app.suite_loader import load_suite
 
-TEST_CASES = load_suite("data/suites/json_output.yaml")
+SUITE_PATH = Path(__file__).resolve().parent.parent / "data" / "suites" / "json_output.yaml"
+TEST_CASES = load_suite(str(SUITE_PATH))
 
 app = FastAPI(title="Rubric API", version="0.2.0")
 
@@ -36,10 +39,10 @@ class CompareResponse(BaseModel):
     model: str
     output_a: str
     output_b: str
-    results_a: List[dict]
-    results_b: List[dict]
-    summary_a: dict
-    summary_b: dict
+    results_a: List[CheckResult]
+    results_b: List[CheckResult]
+    summary_a: ScoreSummary
+    summary_b: ScoreSummary
 
 
 @app.get("/")
@@ -52,7 +55,11 @@ def list_test_cases():
     return {"test_cases": TEST_CASES}
 
 
-@app.post("/compare", response_model=CompareResponse)
+@app.post(
+    "/compare",
+    response_model=CompareResponse,
+    responses={502: {"description": "LLM backend error"}},
+)
 def compare_prompts(req: CompareRequest):
     model = req.model or settings.DEFAULT_MODEL
     try:

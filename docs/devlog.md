@@ -78,3 +78,20 @@
 Because of time pressure (university applications), the implementation of `load_suite` and `load_configs` was provided in full and I did not write them myself. Follow-up: walk through each function line by line, then re-implement both from scratch from the tests alone, to make sure I can explain every line in an interview.
 
 Moved evaluate_output from dicts to typed TestCaseSpec objects, removed the model_dump() bridge in main.py, deleted the hardcoded test_cases.py, and used model_construct in the unknown-type test to build an intentionally invalid case. 24/24 pass.
+
+POST /v1/chat/completions on localhost:11434 returns an OpenAI-compatible response (choices[0].message, finish_reason, usage) for llama3.2:1b.
+Local backend verified over HTTP, so the remaining work is in the app code.
+
+httpx 0.29.0 is present only as a transitive dependency of langchain-core; added it explicitly to requirements.txt so Docker and CI don't depend on that.
+
+First pytest after the client rewrite: 1 failed, 23 passed. test_compare_surfaces_llm_errors_as_502 failed because the rewritten llm_client.py had no LLMClientError, which main.py and the tests rely on.
+Fix: restored LLMClientError and wrapped connect, timeout, HTTP status and response-shape errors in it.
+
+Live /compare against local Ollama. First request used Swagger's placeholder model "string", so Ollama returned 404 and Rubric returned a clean 502 with the upstream message. This verified the error path end to end. Next: a real request with llama3.2:1b.
+
+Happy-path /compare against llama3.2:1b returned 200 with both outputs, per-check results and summaries. Both prompts scored 4/7 (57.1%).
+Found that conditional checks are handled inconsistently (python_syntax_valid skips, json_keys_correct_type fails). To fix with a test first.
+
+Added a skipped state for checks whose precondition isn't met. run_schema_check gets only_if_json, and run_execution_check skips when there is no code block. score_summary excludes skipped checks from the total and reports them separately. Added 6 tests.
+
+Added Dockerfile (python:3.11-slim), compose file and .dockerignore. Verified /compare from inside the container against host Ollama.

@@ -16,3 +16,5 @@ Only real numbers go here. Record the date, config, corpus version and gold-set 
 | Config | injection pass rate | tool-call validity |
 |---|---|---|
 | (fill in) | | |
+
+Same two REST API outputs: 4/7 (57.1%) before, 3/5 (60.0%, 2 skipped) after.

@@ -55,9 +55,11 @@ class CheckResult(BaseModel):
     description: str
     passed: bool
     reason: str
+    skipped: bool = False
 
 
 class ScoreSummary(BaseModel):
     passed: int
     total: int
     score_pct: float
+    skipped: int = 0

@@ -9,20 +9,34 @@ frameworks (e.g. test-case-based evaluation with pass/fail assertions,
 similar in spirit to tools like DeepEval and Promptfoo). All logic
 here is written from scratch using general software testing
 principles - no proprietary or NDA-protected pipeline logic.
+
+A check can be *skipped* when its precondition does not hold (for example,
+a code-syntax check on an output with no code block). Skipped checks are
+reported but excluded from the score total.
 """
 
 import ast
 import json
 import re
 from typing import Any, Dict, List
+
 from app.models import TestCaseSpec
 
 
+def _skipped(reason: str) -> Dict[str, Any]:
+    return {"passed": True, "skipped": True, "reason": reason}
+
+
 def run_schema_check(output: str, config: Dict[str, Any]) -> Dict[str, Any]:
-    """Validate that output is JSON and matches expected schema constraints."""
+    """Validate that output is JSON and matches expected schema constraints.
+
+    If config has only_if_json: true, a non-JSON output is skipped instead of failed.
+    """
     try:
         parsed = json.loads(_extract_json(output))
     except (json.JSONDecodeError, ValueError):
+        if config.get("only_if_json"):
+            return _skipped("Output is not JSON; check not applicable.")
         return {"passed": False, "reason": "Output is not valid JSON."}
 
     if "required_keys" in config:
@@ -39,8 +53,7 @@ def run_schema_check(output: str, config: Dict[str, Any]) -> Dict[str, Any]:
             if not isinstance(value, allowed):
                 return {
                     "passed": False,
-                    "reason": f"Key '{key}' has type {type(value).__name__}, "
-                              f"expected one of {config['allowed_types']}"
+                    "reason": f"Key '{key}' has type {type(value).__name__}, expected one of {config['allowed_types']}",
                 }
 
     return {"passed": True, "reason": "Schema checks passed."}
@@ -78,18 +91,17 @@ def run_execution_check(output: str, config: Dict[str, Any]) -> Dict[str, Any]:
     code_blocks = _extract_code_blocks(output)
 
     if not code_blocks:
-        # No code block present -- not applicable, treat as pass (nothing to fail)
-        return {"passed": True, "reason": "No code block found; check not applicable."}
+        return _skipped("No code block found; check not applicable.")
 
     if language == "python":
         for i, code in enumerate(code_blocks):
             try:
                 ast.parse(code)
             except SyntaxError as e:
-                return {"passed": False, "reason": f"Syntax error in code block {i+1}: {e}"}
+                return {"passed": False, "reason": f"Syntax error in code block {i + 1}: {e}"}
         return {"passed": True, "reason": "All Python code blocks are syntactically valid."}
 
-    return {"passed": True, "reason": f"No validator implemented for language '{language}'; skipped."}
+    return _skipped(f"No validator implemented for language '{language}'; skipped.")
 
 
 def _extract_json(text: str) -> str:
@@ -121,30 +133,38 @@ def evaluate_output(output: str, test_cases: List[TestCaseSpec]) -> List[Dict[st
     for test in test_cases:
         check_fn = CHECK_DISPATCH.get(test.type)
         if check_fn is None:
-            results.append({
-                "id": test.id,
-                "description": test.description,
-                "passed": False,
-                "reason": f"Unknown check type: {test.type}",
-            })
+            results.append(
+                {
+                    "id": test.id,
+                    "description": test.description,
+                    "passed": False,
+                    "skipped": False,
+                    "reason": f"Unknown check type: {test.type}",
+                }
+            )
             continue
 
         result = check_fn(output, test.config)
-        results.append({
-            "id": test.id,
-            "description": test.description,
-            "passed": result["passed"],
-            "reason": result["reason"],
-        })
+        results.append(
+            {
+                "id": test.id,
+                "description": test.description,
+                "passed": result["passed"],
+                "skipped": result.get("skipped", False),
+                "reason": result["reason"],
+            }
+        )
     return results
 
 
 def score_summary(results: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Compute aggregate pass/fail stats for a set of results."""
-    total = len(results)
-    passed = sum(1 for r in results if r["passed"])
+    """Compute aggregate stats. Skipped checks are counted separately, not scored."""
+    scored = [r for r in results if not r.get("skipped", False)]
+    total = len(scored)
+    passed = sum(1 for r in scored if r["passed"])
     return {
         "passed": passed,
         "total": total,
+        "skipped": len(results) - total,
         "score_pct": round((passed / total) * 100, 1) if total else 0.0,
     }
