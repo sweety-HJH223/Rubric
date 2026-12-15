@@ -1,78 +1,109 @@
 # Rubric
 
-A deterministic evaluation suite for comparing two LLM prompts side-by-side. Send two prompts, run both through the same model, and get a pass/fail leaderboard based on schema validation, rule-based checks, and code execution/syntax checks — instead of eyeballing which output "feels" better.
+Rubric is an evaluation tool for LLM prompts and retrieval (RAG) configurations. It runs competing configurations against a fixed test set, scores them with deterministic checks and gold labels, and shows the results side by side, instead of judging by which output "feels" better.
+
+## Headline results
+
+**Retrieval evaluation.** 35 gold question-evidence pairs over a 20-page FastAPI tutorial corpus, embeddings from `nomic-embed-text` (local Ollama), 2026-12-15, n = 35.
+
+| Chunk size / overlap | hit@1 | hit@3 | hit@5 | MRR |
+|---|---|---|---|---|
+| 400 / 50 | 0.29 | 0.46 | 0.66 | 0.434 |
+| 800 / 100 | 0.37 | 0.54 | 0.74 | 0.514 |
+| 1200 / 150 | 0.43 | 0.66 | 0.74 | 0.562 |
+
+**A flaw in my own evaluation.** My first scorer searched only the chunk text, so evidence phrases that were section headings never matched, and correct retrievals were counted as misses. After the fix, misses at chunk size 400 fell from 9 to 4, which means 5 of the 9 original misses were scorer artifacts. The before-fix numbers are kept in `results/retrieval_before_fix.json` as evidence. The 4 remaining misses are a vague question, a vocabulary gap, abstract wording, and a page overlap.
+
+**Prompt comparison.** Two very different outputs tied at 4/7 (57.1%) because checks that did not apply were still counted. Checks that do not apply are now reported as *skipped* and excluded from the total (3/5, 60.0%, 2 skipped), which showed that fixed format rules measure structure, not quality. That finding motivated the retrieval evaluation.
+
+Full tables, dates and caveats are in [`docs/results.md`](docs/results.md).
+
+## Limitations
+
+- Small and narrow: n = 35 gold pairs, one corpus, one embedding model.
+- The 1B local model (`llama3.2:1b`) is used for generation. Results say nothing about larger models.
+- Larger chunks also give the model more context per hit. The equal-context-budget comparison (400 with top-9 against 1200 with top-3) has not been run, so these results do not show that bigger chunks are simply better.
+- The Hugging Face path is written but has not been tested live, because Inference Providers needs paid credits.
+- Not built yet: RAG answer generation, prompt-injection tests, tracing, hybrid retrieval and reranking, an MCP server.
+
+## How it works
+
+1. **Suites and configs are data.** Test cases and run configurations are YAML files, validated by Pydantic when loaded. Only the check types live in code.
+2. **Prompt comparison.** `/compare` sends two prompts to the same model and runs each output through deterministic checks: schema (valid JSON with the right keys and types), rule-based (forbidden phrases, placeholders) and execution (syntactically valid code). Checks whose precondition is not met are skipped.
+3. **Retrieval comparison.** `/retrieval/compare` chunks the corpus with a heading-aware chunker, embeds it, searches an on-disk NumPy index, and scores each configuration with hit@k and MRR on the gold pairs. A gold pair is relevant when a retrieved chunk comes from the right document and contains the evidence phrase in its section heading or text. A reachability check confirms every gold pair can be matched at each chunk size, so remaining misses are real retrieval failures.
+4. **Backends.** One OpenAI-compatible client serves both modes, selected by the `RUBRIC_LLM_BASE_URL` environment variable. If it is unset, the client uses Hugging Face and needs `HF_TOKEN`. If it is set to a local Ollama endpoint, no token is needed.
 
 ## Project structure
 
 ```
-rubric/
-├── app/                  # FastAPI backend
-│   ├── main.py           # API endpoints (/compare, /test-cases)
-│   ├── evaluator.py       # Deterministic check logic
-│   ├── test_cases.py      # Test case definitions
-│   ├── llm_client.py      # Hugging Face Inference API wrapper
-│   └── requirements.txt
-└── frontend/
-    └── index.html         # Simple UI that calls the backend API
+app/
+  main.py            # API: /compare, /retrieval/compare, /retrieval/results
+  evaluator.py       # deterministic checks, skipped-check handling
+  models.py          # Pydantic models and validation rules
+  suite_loader.py    # YAML test suites
+  config_loader.py   # YAML run configurations
+  llm_client.py      # one httpx path to an OpenAI-compatible endpoint
+  settings.py        # reads environment variables
+  rag/               # chunker, embeddings, index, retrieval scoring
+configs/             # example run configurations
+data/                # corpus, gold pairs, test suites
+results/             # saved evaluation output (including the before-fix run)
+docs/                # devlog, decisions, results, case study
+frontend/index.html  # simple UI for /compare
+tests/               # 55 tests
 ```
-
-## How it works
-
-1. You submit two prompts through the frontend.
-2. The backend sends each prompt to an LLM via the Hugging Face Inference API.
-3. Each output is run through a fixed suite of deterministic checks:
-   - **Schema checks** — is the output valid JSON with the right keys/types?
-   - **Rule-based checks** — does it avoid forbidden phrases, placeholder text, etc.?
-   - **Execution checks** — if there's a code block, is it syntactically valid?
-4. Results are returned as a side-by-side pass/fail comparison with an aggregate score.
 
 ## Running locally
 
+Install [Ollama](https://ollama.com), then:
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+ollama pull llama3.2:1b
+ollama pull nomic-embed-text
+
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-export HF_TOKEN="your_hugging_face_token_here"   # or copy .env.example to .env
+
+export RUBRIC_LLM_BASE_URL=http://localhost:11434/v1   # PowerShell: $env:RUBRIC_LLM_BASE_URL="http://localhost:11434/v1"
 uvicorn app.main:app --reload
-pytest                                           # run the test suite
 ```
 
-Then open `frontend/index.html` in your browser (or serve it with any static file server), and point it at `http://localhost:8000`.
+Open `http://localhost:8000/docs` to try `/compare` and `/retrieval/compare`.
 
-**Never commit your HF_TOKEN to source control.** It's read from an environment variable (see `app/settings.py`) — it does not live in any file.
+Run the checks:
 
-## Deploying
+```bash
+pytest -q
+ruff check .
+ruff format --check .
+```
 
-### Backend (Render, free tier)
+### Docker
 
-1. Push this repo to GitHub.
-2. On [Render](https://render.com), create a new **Web Service** from your GitHub repo.
-3. Leave the root directory as the repo root.
-4. Build command: `pip install -r requirements.txt`
-5. Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-6. Under **Environment**, add a variable: `HF_TOKEN` = *your token*
-7. Deploy. Render gives you a public URL like `https://rubric-api.onrender.com`.
+```bash
+docker compose up --build
+```
 
-### Frontend (Hugging Face Static Space, or Netlify/Vercel)
+Compose points the app at the Ollama instance on your host (`host.docker.internal:11434`).
 
-1. Create a **Static** Space on Hugging Face (Blank template), or a new Netlify/Vercel site.
-2. Upload/push `frontend/index.html`.
-3. Open the deployed page, paste your Render backend URL into the "Backend API URL" field, and run a comparison.
+### Hugging Face mode
 
-## Extending the test suite
+Leave `RUBRIC_LLM_BASE_URL` unset and set `HF_TOKEN`. Never commit the token. This path is untested live, and Hugging Face Inference Providers may need prepaid credits.
 
-Add new test cases to `app/test_cases.py` following the existing pattern (`type` must be `"schema"`, `"rule"`, or `"execution"`). No other code changes needed — the evaluator dispatches automatically based on `type`.
+## Extending
 
-## Notes on design
+- **New test suite:** add a YAML file under `data/suites/`. The check types are `schema`, `rule` and `execution`, and conditional checks use `only_if_json`.
+- **New configuration:** add an entry to a YAML file under `configs/`. `chunk_overlap` must be smaller than `chunk_size`.
+- **New check type:** add it in `app/evaluator.py` and the allowed types in `app/models.py`, with a test first.
 
-This project's evaluation patterns (test-case-based deterministic checks, pass/fail leaderboards) are inspired by publicly documented open-source LLM eval tools such as DeepEval and Promptfoo. All logic here is written independently using general software testing principles.
+## Docs
 
+- [`docs/devlog.md`](docs/devlog.md): working log, including problems and fixes
+- [`docs/decisions.md`](docs/decisions.md): why things are the way they are
+- [`docs/results.md`](docs/results.md): all numbers, with dates
+- [`docs/case-study.md`](docs/case-study.md): the write-up
 
-## Verify the HF endpoints (not yet tested end to end)
-The chat-completions call and the embedding call in `app/llm_client.py` were written against Hugging Face's
-current client but have **not** been exercised with a real token yet. Before building on them, run one
-`generate()` and one `embed()` call locally and confirm the default model and embedding model are available
-on your plan. Record the result in `docs/devlog.md`.
+## Design notes
 
-## Project docs
-`docs/devlog.md` (working log), `docs/decisions.md` (why things are the way they are), `docs/results.md`
-(real numbers), `docs/case-study-outline.md` (structure for the final write-up).
+The evaluation patterns (test-case-based deterministic checks, pass/fail comparison) are inspired by publicly documented open-source evaluation tools such as DeepEval and Promptfoo. All logic here is written independently. The corpus is a subset of the FastAPI documentation (MIT license, kept in `data/corpus/`).
