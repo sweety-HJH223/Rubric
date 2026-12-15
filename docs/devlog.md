@@ -102,3 +102,5 @@ Verified /compare inside Docker against host Ollama via host.docker.internal. Re
 Pushed Phase 2. GitHub Actions CI green on main (ruff + pytest, 1m4s). Two earlier failing runs were intermediate commits (evaluator move, YAML loader)
 
 Live /retrieval/compare matched CLI. Found a scorer bug: evidence phrases that were headings never matched because chunk.text excludes headings. g10 and g20 had the gold page in the top 3 but counted as misses
+
+Corrected scorer verified: misses 9→4 at size 400. Remaining misses categorised: vague question (g04), vocabulary gap (g19), abstract wording (g23), page overlap (g13).

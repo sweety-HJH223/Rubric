@@ -2,21 +2,16 @@
   "nomic-embed-text size=400 overlap=50": {
     "n": 35,
     "hit_at": {
-      "hit@1": 0.22857142857142856,
-      "hit@3": 0.37142857142857144,
-      "hit@5": 0.6
+      "hit@1": 0.2857142857142857,
+      "hit@3": 0.45714285714285713,
+      "hit@5": 0.6571428571428571
     },
-    "mrr": 0.36292517006802716,
+    "mrr": 0.43399092970521536,
     "misses": [
       "g04",
-      "g08",
-      "g10",
       "g13",
       "g19",
-      "g20",
-      "g21",
-      "g23",
-      "g32"
+      "g23"
     ],
     "questions": [
       {
@@ -62,7 +57,7 @@
       {
         "id": "g05",
         "question": "Does the framework turn a numeric string from the URL into an integer for me?",
-        "rank": 5,
+        "rank": 1,
         "top_chunks": [
           "path-params:2",
           "path-params-numeric-validations:10",
@@ -92,7 +87,7 @@
       {
         "id": "g08",
         "question": "How do I give a parameter after the question mark a default so it can be omitted?",
-        "rank": null,
+        "rank": 9,
         "top_chunks": [
           "query-params-str-validations:16",
           "query-params-str-validations:13",
@@ -112,7 +107,7 @@
       {
         "id": "g10",
         "question": "How do I force a URL option to be provided by the client?",
-        "rank": null,
+        "rank": 2,
         "top_chunks": [
           "cors:3",
           "query-params:12",
@@ -182,7 +177,7 @@
       {
         "id": "g17",
         "question": "How do I require a number to be at least some minimum?",
-        "rank": 4,
+        "rank": 3,
         "top_chunks": [
           "query-params-str-validations:29",
           "query-params-str-validations:32",
@@ -212,7 +207,7 @@
       {
         "id": "g20",
         "question": "How do I attach validation rules and descriptions to attributes inside a model?",
-        "rank": null,
+        "rank": 4,
         "top_chunks": [
           "body-fields:7",
           "body-fields:0",
@@ -222,7 +217,7 @@
       {
         "id": "g21",
         "question": "How do I describe JSON that contains other JSON objects inside it?",
-        "rank": null,
+        "rank": 10,
         "top_chunks": [
           "body:6",
           "body-multiple-params:2",
@@ -332,7 +327,7 @@
       {
         "id": "g32",
         "question": "How do I let a web page hosted elsewhere call my API?",
-        "rank": null,
+        "rank": 7,
         "top_chunks": [
           "first-steps:28",
           "first-steps:14",
@@ -342,7 +337,7 @@
       {
         "id": "g33",
         "question": "How do I exercise my endpoints in tests without launching a server?",
-        "rank": 2,
+        "rank": 1,
         "top_chunks": [
           "testing:2",
           "testing:1",
@@ -374,19 +369,16 @@
   "nomic-embed-text size=800 overlap=100": {
     "n": 35,
     "hit_at": {
-      "hit@1": 0.34285714285714286,
+      "hit@1": 0.37142857142857144,
       "hit@3": 0.5428571428571428,
       "hit@5": 0.7428571428571429
     },
-    "mrr": 0.4907482993197278,
+    "mrr": 0.5143197278911563,
     "misses": [
       "g04",
-      "g08",
       "g09",
-      "g10",
       "g13",
       "g19",
-      "g20",
       "g23"
     ],
     "questions": [
@@ -463,7 +455,7 @@
       {
         "id": "g08",
         "question": "How do I give a parameter after the question mark a default so it can be omitted?",
-        "rank": null,
+        "rank": 8,
         "top_chunks": [
           "query-params-str-validations:9",
           "query-params-str-validations:7",
@@ -483,7 +475,7 @@
       {
         "id": "g10",
         "question": "How do I force a URL option to be provided by the client?",
-        "rank": null,
+        "rank": 10,
         "top_chunks": [
           "middleware:3",
           "testing:8",
@@ -553,7 +545,7 @@
       {
         "id": "g17",
         "question": "How do I require a number to be at least some minimum?",
-        "rank": 2,
+        "rank": 1,
         "top_chunks": [
           "path-params-numeric-validations:7",
           "path-params-numeric-validations:9",
@@ -583,7 +575,7 @@
       {
         "id": "g20",
         "question": "How do I attach validation rules and descriptions to attributes inside a model?",
-        "rank": null,
+        "rank": 10,
         "top_chunks": [
           "body-fields:5",
           "response-model:26",
@@ -745,18 +737,15 @@
   "nomic-embed-text size=1200 overlap=150": {
     "n": 35,
     "hit_at": {
-      "hit@1": 0.4,
+      "hit@1": 0.42857142857142855,
       "hit@3": 0.6571428571428571,
       "hit@5": 0.7428571428571429
     },
-    "mrr": 0.5364285714285714,
+    "mrr": 0.5619047619047618,
     "misses": [
       "g04",
-      "g08",
-      "g10",
       "g13",
       "g19",
-      "g20",
       "g23"
     ],
     "questions": [
@@ -833,7 +822,7 @@
       {
         "id": "g08",
         "question": "How do I give a parameter after the question mark a default so it can be omitted?",
-        "rank": null,
+        "rank": 6,
         "top_chunks": [
           "query-params-str-validations:7",
           "query-params-str-validations:5",
@@ -853,7 +842,7 @@
       {
         "id": "g10",
         "question": "How do I force a URL option to be provided by the client?",
-        "rank": null,
+        "rank": 8,
         "top_chunks": [
           "middleware:1",
           "cors:6",
@@ -923,7 +912,7 @@
       {
         "id": "g17",
         "question": "How do I require a number to be at least some minimum?",
-        "rank": 2,
+        "rank": 1,
         "top_chunks": [
           "path-params-numeric-validations:6",
           "path-params-numeric-validations:8",
@@ -953,7 +942,7 @@
       {
         "id": "g20",
         "question": "How do I attach validation rules and descriptions to attributes inside a model?",
-        "rank": null,
+        "rank": 10,
         "top_chunks": [
           "body-fields:4",
           "body-fields:0",

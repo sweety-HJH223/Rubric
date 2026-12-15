@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, Field, model_validator
 
-from app.rag.chunker import Chunk
+from app.rag.chunker import Chunk, chunk_corpus
 from app.rag.corpus import Document, load_corpus
 from app.rag.embeddings import Embedder, default_model, make_embedder
 from app.rag.ingest import build_index
@@ -85,6 +85,11 @@ def validate_gold(pairs: list[GoldPair], docs: list[Document]) -> list[str]:
     return problems
 
 
+def unreachable_pairs(chunks: list[Chunk], pairs: list[GoldPair]) -> list[str]:
+    """Gold pair ids that no chunk can ever match (a guaranteed miss)."""
+    return [p.id for p in pairs if not any(is_relevant(c, p) for c in chunks)]
+
+
 def evaluate(
     store: VectorStore,
     pairs: list[GoldPair],
@@ -147,6 +152,7 @@ def main() -> None:
     parser.add_argument("--config", action="append", default=[], help="chunk_size:overlap")
     parser.add_argument("--out", default="results/retrieval.json")
     parser.add_argument("--validate", action="store_true", help="check gold evidence only")
+    parser.add_argument("--check-reachable", action="store_true", help="list gold pairs no chunk can match")
     args = parser.parse_args()
 
     docs = load_corpus(args.corpus)
@@ -157,6 +163,13 @@ def main() -> None:
     if args.validate or problems:
         print(f"{len(pairs)} gold pairs, {len(problems)} problems")
         raise SystemExit(1 if problems else 0)
+
+    if args.check_reachable:
+        for spec in args.config or ["400:50", "800:100", "1200:150"]:
+            size, overlap = (int(x) for x in spec.split(":"))
+            missing = unreachable_pairs(chunk_corpus(docs, size, overlap), pairs)
+            print(f"size={size} overlap={overlap}: unreachable = {missing or 'none'}")
+        raise SystemExit(0)
 
     model = args.model or default_model()
     embed = make_embedder(model, args.base_url)

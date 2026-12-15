@@ -27,3 +27,5 @@ After skip fix	Docker	3/5 (60.0%, 2 skipped)	3/5 (60.0%, 2 skipped)
 31 tests passing, ruff clean, CI green, Docker image verified against host Ollama.
 
 keep both the before-fix and after-fix tables and say why they differ. Catching a flaw in your own evaluation is a strong case-study point.
+
+the before/after table above, and the line "5 of 9 original misses were scorer artifacts; the 4 remaining are retrieval or gold-design failures." Keep the before-fix file as evidence.

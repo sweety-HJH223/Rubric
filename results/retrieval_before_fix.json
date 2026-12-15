@@ -1,0 +1,1115 @@
+{
+  "nomic-embed-text size=400 overlap=50": {
+    "n": 35,
+    "hit_at": {
+      "hit@1": 0.22857142857142856,
+      "hit@3": 0.37142857142857144,
+      "hit@5": 0.6
+    },
+    "mrr": 0.36292517006802716,
+    "misses": [
+      "g04",
+      "g08",
+      "g10",
+      "g13",
+      "g19",
+      "g20",
+      "g21",
+      "g23",
+      "g32"
+    ],
+    "questions": [
+      {
+        "id": "g01",
+        "question": "How do I start the development server for my app?",
+        "rank": 4,
+        "top_chunks": [
+          "first-steps:2",
+          "first-steps:28",
+          "first-steps:10"
+        ]
+      },
+      {
+        "id": "g02",
+        "question": "Where can I see the automatically generated interactive API documentation?",
+        "rank": 1,
+        "top_chunks": [
+          "first-steps:13",
+          "path-params:7",
+          "body:12"
+        ]
+      },
+      {
+        "id": "g03",
+        "question": "What does the decorator above a function do to register a route?",
+        "rank": 1,
+        "top_chunks": [
+          "first-steps:35",
+          "first-steps:37",
+          "first-steps:34"
+        ]
+      },
+      {
+        "id": "g04",
+        "question": "How do I capture a value from the URL itself?",
+        "rank": null,
+        "top_chunks": [
+          "first-steps:40",
+          "body-nested-models:12",
+          "first-steps:11"
+        ]
+      },
+      {
+        "id": "g05",
+        "question": "Does the framework turn a numeric string from the URL into an integer for me?",
+        "rank": 5,
+        "top_chunks": [
+          "path-params:2",
+          "path-params-numeric-validations:10",
+          "path-params-numeric-validations:12"
+        ]
+      },
+      {
+        "id": "g06",
+        "question": "How do I limit a URL value to a predefined set of allowed options?",
+        "rank": 5,
+        "top_chunks": [
+          "query-params:3",
+          "query-params:1",
+          "query-params:4"
+        ]
+      },
+      {
+        "id": "g07",
+        "question": "How can a URL parameter contain slashes, like a file location?",
+        "rank": 5,
+        "top_chunks": [
+          "path-params:27",
+          "query-params:0",
+          "path-params:24"
+        ]
+      },
+      {
+        "id": "g08",
+        "question": "How do I give a parameter after the question mark a default so it can be omitted?",
+        "rank": null,
+        "top_chunks": [
+          "query-params-str-validations:16",
+          "query-params-str-validations:13",
+          "path-params-numeric-validations:4"
+        ]
+      },
+      {
+        "id": "g09",
+        "question": "How are truthy strings such as yes or on interpreted for flags in the URL?",
+        "rank": 5,
+        "top_chunks": [
+          "request-forms:5",
+          "query-params-str-validations:25",
+          "query-params-str-validations:1"
+        ]
+      },
+      {
+        "id": "g10",
+        "question": "How do I force a URL option to be provided by the client?",
+        "rank": null,
+        "top_chunks": [
+          "cors:3",
+          "query-params:12",
+          "cors:12"
+        ]
+      },
+      {
+        "id": "g11",
+        "question": "How do I receive JSON data sent by a client?",
+        "rank": 6,
+        "top_chunks": [
+          "first-steps:12",
+          "handling-errors:7",
+          "body:9"
+        ]
+      },
+      {
+        "id": "g12",
+        "question": "Which class do I inherit from to describe the shape of incoming JSON?",
+        "rank": 1,
+        "top_chunks": [
+          "body:5",
+          "first-steps:40",
+          "response-model:2"
+        ]
+      },
+      {
+        "id": "g13",
+        "question": "Can one endpoint take URL values, options and JSON at once?",
+        "rank": null,
+        "top_chunks": [
+          "request-forms:11",
+          "testing:12",
+          "body-multiple-params:2"
+        ]
+      },
+      {
+        "id": "g14",
+        "question": "How do I cap the number of characters accepted for a text option?",
+        "rank": 2,
+        "top_chunks": [
+          "query-params-str-validations:9",
+          "query-params-str-validations:8",
+          "query-params-str-validations:10"
+        ]
+      },
+      {
+        "id": "g15",
+        "question": "How do I make a text option match a regular expression?",
+        "rank": 1,
+        "top_chunks": [
+          "query-params-str-validations:24",
+          "query-params-str-validations:26",
+          "query-params-str-validations:25"
+        ]
+      },
+      {
+        "id": "g16",
+        "question": "How can the same option appear several times in the URL?",
+        "rank": 3,
+        "top_chunks": [
+          "header-params:9",
+          "header-params:8",
+          "query-params-str-validations:33"
+        ]
+      },
+      {
+        "id": "g17",
+        "question": "How do I require a number to be at least some minimum?",
+        "rank": 4,
+        "top_chunks": [
+          "query-params-str-validations:29",
+          "query-params-str-validations:32",
+          "path-params-numeric-validations:10"
+        ]
+      },
+      {
+        "id": "g18",
+        "question": "How do I accept two different JSON objects in a single request?",
+        "rank": 5,
+        "top_chunks": [
+          "body:6",
+          "handling-errors:12",
+          "header-params:9"
+        ]
+      },
+      {
+        "id": "g19",
+        "question": "How do I make a plain value be read from the JSON instead of the URL?",
+        "rank": null,
+        "top_chunks": [
+          "testing:12",
+          "handling-errors:17",
+          "handling-errors:8"
+        ]
+      },
+      {
+        "id": "g20",
+        "question": "How do I attach validation rules and descriptions to attributes inside a model?",
+        "rank": null,
+        "top_chunks": [
+          "body-fields:7",
+          "body-fields:0",
+          "response-model:47"
+        ]
+      },
+      {
+        "id": "g21",
+        "question": "How do I describe JSON that contains other JSON objects inside it?",
+        "rank": null,
+        "top_chunks": [
+          "body:6",
+          "body-multiple-params:2",
+          "body-multiple-params:4"
+        ]
+      },
+      {
+        "id": "g22",
+        "question": "Which special value types like unique identifiers or dates can I accept?",
+        "rank": 1,
+        "top_chunks": [
+          "extra-data-types:2",
+          "extra-data-types:5",
+          "extra-data-types:3"
+        ]
+      },
+      {
+        "id": "g23",
+        "question": "How do I read a value the browser sends back with each request in its stored data?",
+        "rank": null,
+        "top_chunks": [
+          "request-files:13",
+          "body:9",
+          "handling-errors:21"
+        ]
+      },
+      {
+        "id": "g24",
+        "question": "What happens to underscores in names of request metadata fields?",
+        "rank": 1,
+        "top_chunks": [
+          "header-params:7",
+          "body-fields:7",
+          "request-forms:8"
+        ]
+      },
+      {
+        "id": "g25",
+        "question": "How do I control which fields are included in what I send back?",
+        "rank": 6,
+        "top_chunks": [
+          "body-fields:7",
+          "request-forms:7",
+          "body-fields:2"
+        ]
+      },
+      {
+        "id": "g26",
+        "question": "How do I avoid leaking a secret field in the output?",
+        "rank": 6,
+        "top_chunks": [
+          "request-forms:7",
+          "request-forms:5",
+          "body-fields:7"
+        ]
+      },
+      {
+        "id": "g27",
+        "question": "How do I return an error with a specific status code from my own logic?",
+        "rank": 7,
+        "top_chunks": [
+          "handling-errors:1",
+          "handling-errors:2",
+          "handling-errors:7"
+        ]
+      },
+      {
+        "id": "g28",
+        "question": "How do I change the response shown when the client sends invalid data?",
+        "rank": 2,
+        "top_chunks": [
+          "response-model:1",
+          "handling-errors:21",
+          "body:9"
+        ]
+      },
+      {
+        "id": "g29",
+        "question": "How do I do work such as sending an email after the reply has gone out?",
+        "rank": 1,
+        "top_chunks": [
+          "background-tasks:1",
+          "middleware:9",
+          "middleware:10"
+        ]
+      },
+      {
+        "id": "g30",
+        "question": "How do I run code on every incoming call before and after it is handled?",
+        "rank": 3,
+        "top_chunks": [
+          "middleware:9",
+          "middleware:3",
+          "middleware:11"
+        ]
+      },
+      {
+        "id": "g31",
+        "question": "What counts as the same site when a browser blocks cross-site calls?",
+        "rank": 7,
+        "top_chunks": [
+          "cors:2",
+          "cors:3",
+          "cors:7"
+        ]
+      },
+      {
+        "id": "g32",
+        "question": "How do I let a web page hosted elsewhere call my API?",
+        "rank": null,
+        "top_chunks": [
+          "first-steps:28",
+          "first-steps:14",
+          "cors:2"
+        ]
+      },
+      {
+        "id": "g33",
+        "question": "How do I exercise my endpoints in tests without launching a server?",
+        "rank": 2,
+        "top_chunks": [
+          "testing:2",
+          "testing:1",
+          "first-steps:28"
+        ]
+      },
+      {
+        "id": "g34",
+        "question": "How do I accept data submitted from an HTML form?",
+        "rank": 4,
+        "top_chunks": [
+          "request-files:17",
+          "request-forms:6",
+          "request-forms:5"
+        ]
+      },
+      {
+        "id": "g35",
+        "question": "How do I let users send a file to my API?",
+        "rank": 1,
+        "top_chunks": [
+          "request-files:16",
+          "request-files:15",
+          "request-files:0"
+        ]
+      }
+    ]
+  },
+  "nomic-embed-text size=800 overlap=100": {
+    "n": 35,
+    "hit_at": {
+      "hit@1": 0.34285714285714286,
+      "hit@3": 0.5428571428571428,
+      "hit@5": 0.7428571428571429
+    },
+    "mrr": 0.4907482993197278,
+    "misses": [
+      "g04",
+      "g08",
+      "g09",
+      "g10",
+      "g13",
+      "g19",
+      "g20",
+      "g23"
+    ],
+    "questions": [
+      {
+        "id": "g01",
+        "question": "How do I start the development server for my app?",
+        "rank": 2,
+        "top_chunks": [
+          "first-steps:4",
+          "first-steps:30",
+          "first-steps:18"
+        ]
+      },
+      {
+        "id": "g02",
+        "question": "Where can I see the automatically generated interactive API documentation?",
+        "rank": 1,
+        "top_chunks": [
+          "first-steps:7",
+          "body:7",
+          "first-steps:8"
+        ]
+      },
+      {
+        "id": "g03",
+        "question": "What does the decorator above a function do to register a route?",
+        "rank": 1,
+        "top_chunks": [
+          "first-steps:23",
+          "first-steps:24",
+          "path-params-numeric-validations:11"
+        ]
+      },
+      {
+        "id": "g04",
+        "question": "How do I capture a value from the URL itself?",
+        "rank": null,
+        "top_chunks": [
+          "first-steps:26",
+          "handling-errors:4",
+          "first-steps:5"
+        ]
+      },
+      {
+        "id": "g05",
+        "question": "Does the framework turn a numeric string from the URL into an integer for me?",
+        "rank": 1,
+        "top_chunks": [
+          "path-params:2",
+          "path-params-numeric-validations:7",
+          "path-params-numeric-validations:9"
+        ]
+      },
+      {
+        "id": "g06",
+        "question": "How do I limit a URL value to a predefined set of allowed options?",
+        "rank": 4,
+        "top_chunks": [
+          "query-params:2",
+          "query-params:0",
+          "query-params:8"
+        ]
+      },
+      {
+        "id": "g07",
+        "question": "How can a URL parameter contain slashes, like a file location?",
+        "rank": 1,
+        "top_chunks": [
+          "path-params:19",
+          "query-params:0",
+          "path-params:17"
+        ]
+      },
+      {
+        "id": "g08",
+        "question": "How do I give a parameter after the question mark a default so it can be omitted?",
+        "rank": null,
+        "top_chunks": [
+          "query-params-str-validations:9",
+          "query-params-str-validations:7",
+          "query-params-str-validations:15"
+        ]
+      },
+      {
+        "id": "g09",
+        "question": "How are truthy strings such as yes or on interpreted for flags in the URL?",
+        "rank": null,
+        "top_chunks": [
+          "request-forms:3",
+          "query-params-str-validations:8",
+          "query-params-str-validations:5"
+        ]
+      },
+      {
+        "id": "g10",
+        "question": "How do I force a URL option to be provided by the client?",
+        "rank": null,
+        "top_chunks": [
+          "middleware:3",
+          "testing:8",
+          "cors:4"
+        ]
+      },
+      {
+        "id": "g11",
+        "question": "How do I receive JSON data sent by a client?",
+        "rank": 4,
+        "top_chunks": [
+          "first-steps:6",
+          "handling-errors:4",
+          "body:6"
+        ]
+      },
+      {
+        "id": "g12",
+        "question": "Which class do I inherit from to describe the shape of incoming JSON?",
+        "rank": 1,
+        "top_chunks": [
+          "body:3",
+          "first-steps:26",
+          "response-model:15"
+        ]
+      },
+      {
+        "id": "g13",
+        "question": "Can one endpoint take URL values, options and JSON at once?",
+        "rank": null,
+        "top_chunks": [
+          "body-multiple-params:2",
+          "request-forms:6",
+          "first-steps:21"
+        ]
+      },
+      {
+        "id": "g14",
+        "question": "How do I cap the number of characters accepted for a text option?",
+        "rank": 1,
+        "top_chunks": [
+          "query-params-str-validations:4",
+          "query-params-str-validations:5",
+          "header-params:4"
+        ]
+      },
+      {
+        "id": "g15",
+        "question": "How do I make a text option match a regular expression?",
+        "rank": 1,
+        "top_chunks": [
+          "query-params-str-validations:13",
+          "path-params-numeric-validations:5",
+          "handling-errors:10"
+        ]
+      },
+      {
+        "id": "g16",
+        "question": "How can the same option appear several times in the URL?",
+        "rank": 2,
+        "top_chunks": [
+          "header-params:5",
+          "query-params-str-validations:17",
+          "query-params:6"
+        ]
+      },
+      {
+        "id": "g17",
+        "question": "How do I require a number to be at least some minimum?",
+        "rank": 2,
+        "top_chunks": [
+          "path-params-numeric-validations:7",
+          "path-params-numeric-validations:9",
+          "query-params:8"
+        ]
+      },
+      {
+        "id": "g18",
+        "question": "How do I accept two different JSON objects in a single request?",
+        "rank": 2,
+        "top_chunks": [
+          "handling-errors:7",
+          "body-multiple-params:2",
+          "body:6"
+        ]
+      },
+      {
+        "id": "g19",
+        "question": "How do I make a plain value be read from the JSON instead of the URL?",
+        "rank": null,
+        "top_chunks": [
+          "handling-errors:11",
+          "testing:8",
+          "handling-errors:4"
+        ]
+      },
+      {
+        "id": "g20",
+        "question": "How do I attach validation rules and descriptions to attributes inside a model?",
+        "rank": null,
+        "top_chunks": [
+          "body-fields:5",
+          "response-model:26",
+          "body-fields:0"
+        ]
+      },
+      {
+        "id": "g21",
+        "question": "How do I describe JSON that contains other JSON objects inside it?",
+        "rank": 4,
+        "top_chunks": [
+          "body-multiple-params:2",
+          "body-fields:4",
+          "body-nested-models:9"
+        ]
+      },
+      {
+        "id": "g22",
+        "question": "Which special value types like unique identifiers or dates can I accept?",
+        "rank": 1,
+        "top_chunks": [
+          "extra-data-types:2",
+          "extra-data-types:3",
+          "extra-data-types:0"
+        ]
+      },
+      {
+        "id": "g23",
+        "question": "How do I read a value the browser sends back with each request in its stored data?",
+        "rank": null,
+        "top_chunks": [
+          "request-files:7",
+          "handling-errors:13",
+          "body:0"
+        ]
+      },
+      {
+        "id": "g24",
+        "question": "What happens to underscores in names of request metadata fields?",
+        "rank": 1,
+        "top_chunks": [
+          "header-params:4",
+          "body-fields:5",
+          "request-forms:4"
+        ]
+      },
+      {
+        "id": "g25",
+        "question": "How do I control which fields are included in what I send back?",
+        "rank": 4,
+        "top_chunks": [
+          "request-forms:4",
+          "body-fields:5",
+          "body-fields:2"
+        ]
+      },
+      {
+        "id": "g26",
+        "question": "How do I avoid leaking a secret field in the output?",
+        "rank": 1,
+        "top_chunks": [
+          "response-model:9",
+          "request-forms:3",
+          "request-forms:4"
+        ]
+      },
+      {
+        "id": "g27",
+        "question": "How do I return an error with a specific status code from my own logic?",
+        "rank": 3,
+        "top_chunks": [
+          "handling-errors:0",
+          "handling-errors:1",
+          "handling-errors:4"
+        ]
+      },
+      {
+        "id": "g28",
+        "question": "How do I change the response shown when the client sends invalid data?",
+        "rank": 2,
+        "top_chunks": [
+          "response-model:1",
+          "handling-errors:13",
+          "body:6"
+        ]
+      },
+      {
+        "id": "g29",
+        "question": "How do I do work such as sending an email after the reply has gone out?",
+        "rank": 1,
+        "top_chunks": [
+          "background-tasks:0",
+          "middleware:4",
+          "background-tasks:3"
+        ]
+      },
+      {
+        "id": "g30",
+        "question": "How do I run code on every incoming call before and after it is handled?",
+        "rank": 4,
+        "top_chunks": [
+          "middleware:4",
+          "middleware:1",
+          "middleware:0"
+        ]
+      },
+      {
+        "id": "g31",
+        "question": "What counts as the same site when a browser blocks cross-site calls?",
+        "rank": 4,
+        "top_chunks": [
+          "cors:2",
+          "cors:0",
+          "cors:6"
+        ]
+      },
+      {
+        "id": "g32",
+        "question": "How do I let a web page hosted elsewhere call my API?",
+        "rank": 5,
+        "top_chunks": [
+          "first-steps:18",
+          "first-steps:8",
+          "first-steps:7"
+        ]
+      },
+      {
+        "id": "g33",
+        "question": "How do I exercise my endpoints in tests without launching a server?",
+        "rank": 1,
+        "top_chunks": [
+          "testing:1",
+          "testing:9",
+          "first-steps:18"
+        ]
+      },
+      {
+        "id": "g34",
+        "question": "How do I accept data submitted from an HTML form?",
+        "rank": 7,
+        "top_chunks": [
+          "request-files:9",
+          "request-forms:4",
+          "request-forms:3"
+        ]
+      },
+      {
+        "id": "g35",
+        "question": "How do I let users send a file to my API?",
+        "rank": 2,
+        "top_chunks": [
+          "body:0",
+          "request-files:8",
+          "request-files:0"
+        ]
+      }
+    ]
+  },
+  "nomic-embed-text size=1200 overlap=150": {
+    "n": 35,
+    "hit_at": {
+      "hit@1": 0.4,
+      "hit@3": 0.6571428571428571,
+      "hit@5": 0.7428571428571429
+    },
+    "mrr": 0.5364285714285714,
+    "misses": [
+      "g04",
+      "g08",
+      "g10",
+      "g13",
+      "g19",
+      "g20",
+      "g23"
+    ],
+    "questions": [
+      {
+        "id": "g01",
+        "question": "How do I start the development server for my app?",
+        "rank": 1,
+        "top_chunks": [
+          "first-steps:27",
+          "first-steps:16",
+          "first-steps:2"
+        ]
+      },
+      {
+        "id": "g02",
+        "question": "Where can I see the automatically generated interactive API documentation?",
+        "rank": 1,
+        "top_chunks": [
+          "first-steps:5",
+          "body:5",
+          "first-steps:6"
+        ]
+      },
+      {
+        "id": "g03",
+        "question": "What does the decorator above a function do to register a route?",
+        "rank": 1,
+        "top_chunks": [
+          "first-steps:21",
+          "first-steps:22",
+          "middleware:3"
+        ]
+      },
+      {
+        "id": "g04",
+        "question": "How do I capture a value from the URL itself?",
+        "rank": null,
+        "top_chunks": [
+          "first-steps:23",
+          "handling-errors:3",
+          "handling-errors:8"
+        ]
+      },
+      {
+        "id": "g05",
+        "question": "Does the framework turn a numeric string from the URL into an integer for me?",
+        "rank": 1,
+        "top_chunks": [
+          "path-params:2",
+          "path-params-numeric-validations:6",
+          "path-params-numeric-validations:8"
+        ]
+      },
+      {
+        "id": "g06",
+        "question": "How do I limit a URL value to a predefined set of allowed options?",
+        "rank": 3,
+        "top_chunks": [
+          "query-params:1",
+          "query-params:0",
+          "path-params:8"
+        ]
+      },
+      {
+        "id": "g07",
+        "question": "How can a URL parameter contain slashes, like a file location?",
+        "rank": 1,
+        "top_chunks": [
+          "path-params:18",
+          "query-params:0",
+          "path-params:16"
+        ]
+      },
+      {
+        "id": "g08",
+        "question": "How do I give a parameter after the question mark a default so it can be omitted?",
+        "rank": null,
+        "top_chunks": [
+          "query-params-str-validations:7",
+          "query-params-str-validations:5",
+          "query-params-str-validations:13"
+        ]
+      },
+      {
+        "id": "g09",
+        "question": "How are truthy strings such as yes or on interpreted for flags in the URL?",
+        "rank": 8,
+        "top_chunks": [
+          "request-forms:3",
+          "query-params-str-validations:6",
+          "path-params-numeric-validations:8"
+        ]
+      },
+      {
+        "id": "g10",
+        "question": "How do I force a URL option to be provided by the client?",
+        "rank": null,
+        "top_chunks": [
+          "middleware:1",
+          "cors:6",
+          "cors:4"
+        ]
+      },
+      {
+        "id": "g11",
+        "question": "How do I receive JSON data sent by a client?",
+        "rank": 3,
+        "top_chunks": [
+          "first-steps:4",
+          "handling-errors:3",
+          "body:0"
+        ]
+      },
+      {
+        "id": "g12",
+        "question": "Which class do I inherit from to describe the shape of incoming JSON?",
+        "rank": 1,
+        "top_chunks": [
+          "body:2",
+          "first-steps:23",
+          "response-model:10"
+        ]
+      },
+      {
+        "id": "g13",
+        "question": "Can one endpoint take URL values, options and JSON at once?",
+        "rank": null,
+        "top_chunks": [
+          "body-multiple-params:2",
+          "first-steps:19",
+          "body-multiple-params:6"
+        ]
+      },
+      {
+        "id": "g14",
+        "question": "How do I cap the number of characters accepted for a text option?",
+        "rank": 1,
+        "top_chunks": [
+          "query-params-str-validations:4",
+          "header-params:3",
+          "query-params-str-validations:1"
+        ]
+      },
+      {
+        "id": "g15",
+        "question": "How do I make a text option match a regular expression?",
+        "rank": 1,
+        "top_chunks": [
+          "query-params-str-validations:11",
+          "path-params-numeric-validations:4",
+          "response-model:4"
+        ]
+      },
+      {
+        "id": "g16",
+        "question": "How can the same option appear several times in the URL?",
+        "rank": 2,
+        "top_chunks": [
+          "header-params:4",
+          "query-params-str-validations:15",
+          "query-params:4"
+        ]
+      },
+      {
+        "id": "g17",
+        "question": "How do I require a number to be at least some minimum?",
+        "rank": 2,
+        "top_chunks": [
+          "path-params-numeric-validations:6",
+          "path-params-numeric-validations:8",
+          "query-params:6"
+        ]
+      },
+      {
+        "id": "g18",
+        "question": "How do I accept two different JSON objects in a single request?",
+        "rank": 1,
+        "top_chunks": [
+          "body-multiple-params:2",
+          "handling-errors:9",
+          "body:4"
+        ]
+      },
+      {
+        "id": "g19",
+        "question": "How do I make a plain value be read from the JSON instead of the URL?",
+        "rank": null,
+        "top_chunks": [
+          "handling-errors:8",
+          "handling-errors:3",
+          "first-steps:4"
+        ]
+      },
+      {
+        "id": "g20",
+        "question": "How do I attach validation rules and descriptions to attributes inside a model?",
+        "rank": null,
+        "top_chunks": [
+          "body-fields:4",
+          "body-fields:0",
+          "body-nested-models:9"
+        ]
+      },
+      {
+        "id": "g21",
+        "question": "How do I describe JSON that contains other JSON objects inside it?",
+        "rank": 5,
+        "top_chunks": [
+          "body-multiple-params:2",
+          "body-fields:3",
+          "body-nested-models:9"
+        ]
+      },
+      {
+        "id": "g22",
+        "question": "Which special value types like unique identifiers or dates can I accept?",
+        "rank": 1,
+        "top_chunks": [
+          "extra-data-types:2",
+          "extra-data-types:3",
+          "extra-data-types:0"
+        ]
+      },
+      {
+        "id": "g23",
+        "question": "How do I read a value the browser sends back with each request in its stored data?",
+        "rank": null,
+        "top_chunks": [
+          "handling-errors:9",
+          "response-model:4",
+          "request-files:6"
+        ]
+      },
+      {
+        "id": "g24",
+        "question": "What happens to underscores in names of request metadata fields?",
+        "rank": 2,
+        "top_chunks": [
+          "body-fields:4",
+          "header-params:3",
+          "query-params-str-validations:27"
+        ]
+      },
+      {
+        "id": "g25",
+        "question": "How do I control which fields are included in what I send back?",
+        "rank": 3,
+        "top_chunks": [
+          "body-fields:4",
+          "request-forms:4",
+          "response-model:17"
+        ]
+      },
+      {
+        "id": "g26",
+        "question": "How do I avoid leaking a secret field in the output?",
+        "rank": 1,
+        "top_chunks": [
+          "response-model:5",
+          "request-forms:3",
+          "body-fields:4"
+        ]
+      },
+      {
+        "id": "g27",
+        "question": "How do I return an error with a specific status code from my own logic?",
+        "rank": 2,
+        "top_chunks": [
+          "handling-errors:0",
+          "handling-errors:3",
+          "first-steps:23"
+        ]
+      },
+      {
+        "id": "g28",
+        "question": "How do I change the response shown when the client sends invalid data?",
+        "rank": 1,
+        "top_chunks": [
+          "handling-errors:9",
+          "response-model:0",
+          "response-model:17"
+        ]
+      },
+      {
+        "id": "g29",
+        "question": "How do I do work such as sending an email after the reply has gone out?",
+        "rank": 1,
+        "top_chunks": [
+          "background-tasks:0",
+          "middleware:2",
+          "background-tasks:3"
+        ]
+      },
+      {
+        "id": "g30",
+        "question": "How do I run code on every incoming call before and after it is handled?",
+        "rank": 3,
+        "top_chunks": [
+          "middleware:2",
+          "middleware:0",
+          "middleware:3"
+        ]
+      },
+      {
+        "id": "g31",
+        "question": "What counts as the same site when a browser blocks cross-site calls?",
+        "rank": 4,
+        "top_chunks": [
+          "cors:2",
+          "cors:0",
+          "cors:6"
+        ]
+      },
+      {
+        "id": "g32",
+        "question": "How do I let a web page hosted elsewhere call my API?",
+        "rank": 6,
+        "top_chunks": [
+          "first-steps:16",
+          "first-steps:6",
+          "first-steps:5"
+        ]
+      },
+      {
+        "id": "g33",
+        "question": "How do I exercise my endpoints in tests without launching a server?",
+        "rank": 1,
+        "top_chunks": [
+          "testing:1",
+          "first-steps:16",
+          "testing:7"
+        ]
+      },
+      {
+        "id": "g34",
+        "question": "How do I accept data submitted from an HTML form?",
+        "rank": 5,
+        "top_chunks": [
+          "request-files:6",
+          "request-forms:3",
+          "request-forms:4"
+        ]
+      },
+      {
+        "id": "g35",
+        "question": "How do I let users send a file to my API?",
+        "rank": 2,
+        "top_chunks": [
+          "body:0",
+          "request-files:5",
+          "request-files:0"
+        ]
+      }
+    ]
+  }
+}

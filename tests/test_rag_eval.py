@@ -3,9 +3,17 @@ import hashlib
 import pytest
 from pydantic import ValidationError
 
-from app.rag.chunker import Chunk
+from app.rag.chunker import Chunk, chunk_document
 from app.rag.corpus import Document
-from app.rag.retrieval_eval import GoldPair, GoldSet, evaluate, is_relevant, run_config, validate_gold
+from app.rag.retrieval_eval import (
+    GoldPair,
+    GoldSet,
+    evaluate,
+    is_relevant,
+    run_config,
+    unreachable_pairs,
+    validate_gold,
+)
 
 
 def test_heading_evidence_matches_chunk_in_that_section():
@@ -103,3 +111,11 @@ def test_evaluate_reports_rank_two():
     pair = GoldPair(id="z", question="What fish do cats eat?", doc="cats", evidence=["salmon"])
     report = evaluate(store, [pair], fake_embed)
     assert report.questions[0].rank == 1
+
+
+def test_unreachable_pairs_flags_phrase_split_across_chunks():
+    doc = Document(doc_id="d", title="D", text="## S\n\n" + "x" * 95 + "needle phrase" + "y" * 95)
+    chunks = chunk_document(doc, chunk_size=100, overlap=0)
+    split = GoldPair(id="split", question="q", doc="d", evidence=["needle phrase"])
+    fine = GoldPair(id="fine", question="q", doc="d", evidence=["xxxxx"])
+    assert unreachable_pairs(chunks, [split, fine]) == ["split"]

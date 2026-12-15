@@ -28,3 +28,5 @@ ruff format is enforced in CI (--check), so formatting drift fails the build.
 Phase 2 closed (31 tests, ruff clean, Docker verified); Phase 3 started with the corpus decision.
 
 Relevance is judged on section heading + chunk text. The gold validator and the scorer must use the same text, so add a test that checks they agree
+
+Gold pairs g13 and g08 overlap with a neighbouring page; left as-is and reported as a limitation.
