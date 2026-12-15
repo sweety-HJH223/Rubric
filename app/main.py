@@ -14,8 +14,8 @@ from pydantic import BaseModel
 from app import llm_client, settings
 from app.evaluator import evaluate_output, score_summary
 from app.models import CheckResult, ScoreSummary
-from app.suite_loader import load_suite
 from app.rag.router import router as rag_router
+from app.suite_loader import load_suite
 
 SUITE_PATH = Path(__file__).resolve().parent.parent / "data" / "suites" / "json_output.yaml"
 TEST_CASES = load_suite(str(SUITE_PATH))
@@ -24,12 +24,13 @@ app = FastAPI(title="Rubric API", version="0.3.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 app.include_router(rag_router)
+
 
 class CompareRequest(BaseModel):
     prompt_a: str

@@ -106,10 +106,7 @@ def evaluate(
             )
         )
     n = len(results)
-    hit_at = {
-        f"hit@{k}": sum(1 for r in results if r.rank is not None and r.rank <= k) / n
-        for k in ks
-    }
+    hit_at = {f"hit@{k}": sum(1 for r in results if r.rank is not None and r.rank <= k) / n for k in ks}
     mrr = sum(1 / r.rank for r in results if r.rank) / n
     return RetrievalReport(
         n=n,
@@ -129,9 +126,7 @@ def run_config(
     embed: Embedder,
     embed_model: str = "unknown",
 ) -> RetrievalReport:
-    store = build_index(
-        docs, chunk_size=chunk_size, overlap=overlap, embed=embed, embed_model=embed_model
-    )
+    store = build_index(docs, chunk_size=chunk_size, overlap=overlap, embed=embed, embed_model=embed_model)
     return evaluate(store, pairs, embed)
 
 
@@ -139,10 +134,7 @@ def _table(rows: list[tuple[str, RetrievalReport]]) -> str:
     lines = ["| config | n | hit@1 | hit@3 | hit@5 | MRR |", "|---|---|---|---|---|---|"]
     for name, rep in rows:
         h = rep.hit_at
-        lines.append(
-            f"| {name} | {rep.n} | {h['hit@1']:.2f} | {h['hit@3']:.2f} | "
-            f"{h['hit@5']:.2f} | {rep.mrr:.3f} |"
-        )
+        lines.append(f"| {name} | {rep.n} | {h['hit@1']:.2f} | {h['hit@3']:.2f} | {h['hit@5']:.2f} | {rep.mrr:.3f} |")
     return "\n".join(lines)
 
 
@@ -172,18 +164,14 @@ def main() -> None:
     rows: list[tuple[str, RetrievalReport]] = []
     for spec in configs:
         size, overlap = (int(x) for x in spec.split(":"))
-        report = run_config(
-            docs, pairs, chunk_size=size, overlap=overlap, embed=embed, embed_model=model
-        )
+        report = run_config(docs, pairs, chunk_size=size, overlap=overlap, embed=embed, embed_model=model)
         rows.append((f"{model} size={size} overlap={overlap}", report))
 
     print(_table(rows))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
-        json.dumps(
-            {name: rep.model_dump() for name, rep in rows}, indent=2, ensure_ascii=False
-        ),
+        json.dumps({name: rep.model_dump() for name, rep in rows}, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
     print(f"saved {out}")

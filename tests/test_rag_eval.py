@@ -3,10 +3,10 @@ import hashlib
 import pytest
 from pydantic import ValidationError
 
-from app.rag.corpus import Document
-from app.rag.retrieval_eval import GoldPair, GoldSet, evaluate, run_config, validate_gold
 from app.rag.chunker import Chunk
-from app.rag.retrieval_eval import is_relevant
+from app.rag.corpus import Document
+from app.rag.retrieval_eval import GoldPair, GoldSet, evaluate, is_relevant, run_config, validate_gold
+
 
 def test_heading_evidence_matches_chunk_in_that_section():
     chunk = Chunk(
@@ -40,7 +40,8 @@ def test_heading_evidence_does_not_match_other_doc():
         evidence=["Optional parameters"],
     )
     assert not is_relevant(chunk, pair)
-    
+
+
 def fake_embed(texts, kind):
     """Bag-of-words hashing into 64 dims: deterministic, no network."""
     vectors = []

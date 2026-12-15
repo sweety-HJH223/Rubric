@@ -1,7 +1,7 @@
 """HTTP endpoints for retrieval eval. Wire into main.py:
 
-    from app.rag.router import router as rag_router
-    app.include_router(rag_router)
+from app.rag.router import router as rag_router
+app.include_router(rag_router)
 """
 
 from __future__ import annotations

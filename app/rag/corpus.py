@@ -33,9 +33,7 @@ def clean_markdown(text: str) -> str:
 
 
 def load_corpus(corpus_dir: str | Path) -> list[Document]:
-    paths = sorted(
-        p for p in Path(corpus_dir).glob("*.md") if p.name.lower() != "readme.md"
-    )
+    paths = sorted(p for p in Path(corpus_dir).glob("*.md") if p.name.lower() != "readme.md")
     if not paths:
         raise ValueError(f"no markdown files found in {corpus_dir}")
     docs = []

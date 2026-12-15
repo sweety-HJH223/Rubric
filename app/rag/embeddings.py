@@ -23,9 +23,7 @@ def default_model() -> str:
 
 def default_base_url() -> str:
     return (
-        os.environ.get("RUBRIC_EMBED_BASE_URL")
-        or os.environ.get("RUBRIC_LLM_BASE_URL")
-        or "http://localhost:11434/v1"
+        os.environ.get("RUBRIC_EMBED_BASE_URL") or os.environ.get("RUBRIC_LLM_BASE_URL") or "http://localhost:11434/v1"
     )
 
 
@@ -63,9 +61,7 @@ def embed_texts(
             except httpx.HTTPError as exc:
                 raise EmbeddingError(f"embedding request failed: {exc}") from exc
             if resp.status_code >= 400:
-                raise EmbeddingError(
-                    f"embedding endpoint returned {resp.status_code}: {resp.text[:200]}"
-                )
+                raise EmbeddingError(f"embedding endpoint returned {resp.status_code}: {resp.text[:200]}")
             try:
                 data = sorted(resp.json()["data"], key=lambda d: d["index"])
                 batch_vectors = [d["embedding"] for d in data]
