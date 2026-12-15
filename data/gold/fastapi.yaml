@@ -1,0 +1,41 @@
+# Gold pairs for the FastAPI tutorial corpus.
+# doc      = file name in data/corpus without .md
+# evidence = short phrases from the prose; a retrieved chunk from `doc` that contains
+#            ANY of them counts as a hit. Code snippets are NOT in the corpus, so use prose.
+# Verify with: python -m app.rag.retrieval_eval --validate
+pairs:
+  - {id: g01, question: "How do I start the development server for my app?", doc: first-steps, evidence: ["fastapi dev", "uvicorn main:app"]}
+  - {id: g02, question: "Where can I see the automatically generated interactive API documentation?", doc: first-steps, evidence: ["/docs"]}
+  - {id: g03, question: "What does the decorator above a function do to register a route?", doc: first-steps, evidence: ["path operation decorator"]}
+  - {id: g04, question: "How do I capture a value from the URL itself?", doc: path-params, evidence: ["format strings"]}
+  - {id: g05, question: "Does the framework turn a numeric string from the URL into an integer for me?", doc: path-params, evidence: ["data conversion", "parsing"]}
+  - {id: g06, question: "How do I limit a URL value to a predefined set of allowed options?", doc: path-params, evidence: ["Enum"]}
+  - {id: g07, question: "How can a URL parameter contain slashes, like a file location?", doc: path-params, evidence: [":path"]}
+  - {id: g08, question: "How do I give a parameter after the question mark a default so it can be omitted?", doc: query-params, evidence: ["Optional parameters"]}
+  - {id: g09, question: "How are truthy strings such as yes or on interpreted for flags in the URL?", doc: query-params, evidence: ["bool"]}
+  - {id: g10, question: "How do I force a URL option to be provided by the client?", doc: query-params, evidence: ["Required query parameters"]}
+  - {id: g11, question: "How do I receive JSON data sent by a client?", doc: body, evidence: ["request body"]}
+  - {id: g12, question: "Which class do I inherit from to describe the shape of incoming JSON?", doc: body, evidence: ["BaseModel"]}
+  - {id: g13, question: "Can one endpoint take URL values, options and JSON at once?", doc: body, evidence: ["Request body + path + query parameters"]}
+  - {id: g14, question: "How do I cap the number of characters accepted for a text option?", doc: query-params-str-validations, evidence: ["max_length"]}
+  - {id: g15, question: "How do I make a text option match a regular expression?", doc: query-params-str-validations, evidence: ["pattern"]}
+  - {id: g16, question: "How can the same option appear several times in the URL?", doc: query-params-str-validations, evidence: ["multiple values"]}
+  - {id: g17, question: "How do I require a number to be at least some minimum?", doc: path-params-numeric-validations, evidence: ["greater than or equal"]}
+  - {id: g18, question: "How do I accept two different JSON objects in a single request?", doc: body-multiple-params, evidence: ["Multiple body parameters"]}
+  - {id: g19, question: "How do I make a plain value be read from the JSON instead of the URL?", doc: body-multiple-params, evidence: ["Singular values in body"]}
+  - {id: g20, question: "How do I attach validation rules and descriptions to attributes inside a model?", doc: body-fields, evidence: ["Declare model attributes"]}
+  - {id: g21, question: "How do I describe JSON that contains other JSON objects inside it?", doc: body-nested-models, evidence: ["Nested Models"]}
+  - {id: g22, question: "Which special value types like unique identifiers or dates can I accept?", doc: extra-data-types, evidence: ["UUID"]}
+  - {id: g23, question: "How do I read a value the browser sends back with each request in its stored data?", doc: cookie-params, evidence: ["interpreted as query parameters"]}
+  - {id: g24, question: "What happens to underscores in names of request metadata fields?", doc: header-params, evidence: ["convert_underscores"]}
+  - {id: g25, question: "How do I control which fields are included in what I send back?", doc: response-model, evidence: ["response_model"]}
+  - {id: g26, question: "How do I avoid leaking a secret field in the output?", doc: response-model, evidence: ["password"]}
+  - {id: g27, question: "How do I return an error with a specific status code from my own logic?", doc: handling-errors, evidence: ["HTTPException"]}
+  - {id: g28, question: "How do I change the response shown when the client sends invalid data?", doc: handling-errors, evidence: ["RequestValidationError"]}
+  - {id: g29, question: "How do I do work such as sending an email after the reply has gone out?", doc: background-tasks, evidence: ["email notification"]}
+  - {id: g30, question: "How do I run code on every incoming call before and after it is handled?", doc: middleware, evidence: ["call_next", "@app.middleware"]}
+  - {id: g31, question: "What counts as the same site when a browser blocks cross-site calls?", doc: cors, evidence: ["combination of protocol"]}
+  - {id: g32, question: "How do I let a web page hosted elsewhere call my API?", doc: cors, evidence: ["CORSMiddleware"]}
+  - {id: g33, question: "How do I exercise my endpoints in tests without launching a server?", doc: testing, evidence: ["TestClient"]}
+  - {id: g34, question: "How do I accept data submitted from an HTML form?", doc: request-forms, evidence: ["python-multipart"]}
+  - {id: g35, question: "How do I let users send a file to my API?", doc: request-files, evidence: ["UploadFile"]}

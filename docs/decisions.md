@@ -20,3 +20,11 @@ Open: is the rubric fixed for /compare or supplied per request?
 Decision: skipped checks are excluded from total and reported as skipped. Why: counting "not applicable" as a pass inflated scores, and counting it as a fail penalised prompts for things they never asked for. Trade-off: the response schema gained a field, and the suite YAML now needs only_if_json on conditional schema checks.
 
 Compose points the app at host.docker.internal:11434, because localhost inside a container isn't the host. The image installs runtime requirements only."
+
+ruff format is enforced in CI (--check), so formatting drift fails the build.
+
+"Corpus: FastAPI docs subset (MIT, familiar, headed sections). Gold pairs reference doc + section, not chunk ID, so chunk-size experiments don't invalidate them. Known limitation: the generator model has likely seen this corpus, so answer-quality evals (Phase 5) need a closed-book baseline.
+
+Phase 2 closed (31 tests, ruff clean, Docker verified); Phase 3 started with the corpus decision.
+
+Relevance is judged on section heading + chunk text. The gold validator and the scorer must use the same text, so add a test that checks they agree

@@ -95,3 +95,10 @@ Found that conditional checks are handled inconsistently (python_syntax_valid sk
 Added a skipped state for checks whose precondition isn't met. run_schema_check gets only_if_json, and run_execution_check skips when there is no code block. score_summary excludes skipped checks from the total and reports them separately. Added 6 tests.
 
 Added Dockerfile (python:3.11-slim), compose file and .dockerignore. Verified /compare from inside the container against host Ollama.
+
+Verified /compare inside Docker against host Ollama via host.docker.internal. Result: 3/5 (60.0%), 2 skipped, on both prompts.
+"ruff check and format clean (4 files reformatted). 31 tests pass. Pushed. CI: [green/red]."
+
+Pushed Phase 2. GitHub Actions CI green on main (ruff + pytest, 1m4s). Two earlier failing runs were intermediate commits (evaluator move, YAML loader)
+
+Live /retrieval/compare matched CLI. Found a scorer bug: evidence phrases that were headings never matched because chunk.text excludes headings. g10 and g20 had the gold page in the top 3 but counted as misses
