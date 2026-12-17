@@ -8,7 +8,7 @@ Teams change a prompt or a retrieval setting and then judge the result by readin
 
 - **Cost:** The project runs on free tiers only. Render's free tier has 512 MB of RAM and cold starts, and Hugging Face Gradio and Docker Spaces are paid.
 - **Inference:** Hugging Face Inference Providers returned `402 Payment Required` on the first live call. Development therefore moved to a local Ollama model (`llama3.2:1b`), and a deployed demo cannot call a model on my machine.
-- **NDA boundary:** The test patterns come from open-source evaluation practice. Nothing from my Project Dynamo work is used.
+- **NDA boundary:** The test patterns come from open-source evaluation practice.
 - **Solo build and deadline:** I built it alone and needed it finished before my master's applications.
 - **Learning goal:** I wrote the code myself with guidance through tests, hints and review, and logged every step so the work could become this report.
 
